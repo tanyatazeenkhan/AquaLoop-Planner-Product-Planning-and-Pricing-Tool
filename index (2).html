@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaLoop Planner – Product Planning and Pricing Tool</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>AquaLoop Planner</h1>
+  <p>Plan a self-cleaning UV water bottle from first idea to market.</p>
+  <nav>
+    <a href="#ideas">Ideas</a><a href="#score">Scorecard</a><a href="#stages">Stages</a><a href="#pricing">Pricing</a><a href="#factors">Factors</a><a href="#be">Break-even</a><a href="#dist">Distribution</a><a href="#summary">Summary</a>
+  </nav>
+  <div class="actions">
+    <button id="export">Export JSON</button>
+    <button id="print">Print summary</button>
+    <button id="reset" class="ghost">Reset data</button>
+  </div>
+</header>
+<main>
+<section id="ideas"><h2>Idea board</h2>
+  <form id="ideaForm">
+    <input id="iName" placeholder="Idea name" required maxlength="60">
+    <input id="iDesc" placeholder="One-line description" maxlength="160">
+    <button id="iSave">Add idea</button>
+    <button type="button" id="iCancel" class="ghost" hidden>Cancel</button>
+  </form>
+  <div id="ideaList" class="cards"></div>
+</section>
+
+<section id="score"><h2>Weighted scorecard</h2>
+  <p class="note">Weight each criterion 1–5, then score each idea 1–10. Ranking updates automatically.</p>
+  <div id="ranking"></div>
+  <div class="scroll"><table id="scoreTable"></table></div>
+</section>
+
+<section id="stages"><h2>Stage tracker</h2>
+  <p class="note">Tap a stage to mark it as your current stage. Earlier stages count as done.</p>
+  <div class="bar"><div id="barFill"></div></div>
+  <ol id="stageList"></ol>
+</section>
+
+<section id="pricing"><h2>Pricing calculator</h2>
+  <div class="grid">
+    <label>Our price<input type="number" id="price" min="0" step="0.01"></label>
+    <label>Competitor price<input type="number" id="comp" min="0" step="0.01"></label>
+    <label>Unit cost (materials + assembly)<input type="number" id="cost" min="0" step="0.01"></label>
+    <label>Fixed costs (tooling, launch)<input type="number" id="fixed" min="0" step="1"></label>
+  </div>
+  <div id="priceOut" class="out"></div>
+</section>
+
+<section id="factors"><h2>Pricing factors checklist</h2>
+  <p class="note">Tick each factor once you have considered it.</p>
+  <div class="two"><div><h3>Internal</h3><div id="fIn"></div></div><div><h3>External</h3><div id="fEx"></div></div></div>
+  <p id="fCount" class="note"></p>
+</section>
+
+<section id="be"><h2>Break-even chart</h2>
+  <div id="chart"></div>
+</section>
+
+<section id="dist"><h2>Distribution channel</h2>
+  <div id="distPick" class="cards"></div>
+</section>
+
+<section id="summary"><h2>One-page summary</h2>
+  <div id="sumBody"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
